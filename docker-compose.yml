@@ -1,0 +1,21 @@
+name: aurora-gift
+services:
+  aurora-gift:
+    build: ./server
+    image: aurora-gift:${RELEASE:-0.1.0}
+    env_file: ./server/.env
+    restart: unless-stopped
+    networks: [gateway]
+    logging:
+      driver: json-file
+      options: {max-size: "20m", max-file: "5"}
+  aurora-web:
+    image: caddy:2-alpine
+    command: ["caddy", "file-server", "--root", "/srv/web", "--listen", ":8080"]
+    volumes: ["./dist:/srv/web:ro"]
+    restart: unless-stopped
+    networks: [gateway]
+networks:
+  gateway:
+    external: true
+    name: ${GATEWAY_NETWORK:-repo_default}

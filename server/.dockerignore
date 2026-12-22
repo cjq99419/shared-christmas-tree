@@ -1,0 +1,7 @@
+*
+!src
+!src/**
+!sql
+!sql/**
+!package*.json
+!Dockerfile

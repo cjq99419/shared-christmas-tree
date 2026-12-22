@@ -1,0 +1,32 @@
+.unwrap{position:absolute;z-index:9;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 52%,#234c48 0%,#102d34 28%,#071823 63%,#040e18)}
+.unwrap::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#f9dfa8 0 1px,transparent 1.5px),radial-gradient(circle,#a9d6d3 0 .8px,transparent 1.4px);background-size:113px 139px,167px 193px;background-position:29px 16px,68px 57px;opacity:.36;mask-image:linear-gradient(132deg,#000,transparent 48%,#000)}
+.unwrap-brand{position:absolute;left:max(20px,env(safe-area-inset-left));top:max(22px,env(safe-area-inset-top));display:flex;align-items:center;gap:9px;color:#ead0a1}
+.parcel-stage{position:absolute;top:48%;left:50%;width:clamp(220px,55vmin,355px);transform:translate(-50%,-50%)}
+.parcel{display:block;width:100%;overflow:visible;filter:drop-shadow(0 19px 16px #03141766)}
+.parcel-float{animation:parcel-float 3s ease-in-out infinite}
+.unwrap:not(.opening) .parcel-lid{animation:parcel-invite 3.8s .6s infinite;transform-origin:center}
+@keyframes parcel-invite{0%,10%,24%,100%{transform:translateY(0)}17%{transform:translateY(-5px)}}
+.parcel-glow{position:absolute;inset:26% -15% 4%;border-radius:50%;background:radial-gradient(ellipse,#ffe2a645,transparent 65%)}
+.unwrap-title{position:absolute;top:calc(48% + clamp(108px,26vmin,168px));width:100%;display:grid;text-align:center;gap:9px;color:#f4ddaf}
+.unwrap-title span{font:600 10px/1 system-ui;letter-spacing:.36em}
+.unwrap-title strong{font:500 clamp(32px,5.5vmin,48px)/1 var(--serif)}
+.unwrap-target{position:absolute;inset:0;background:transparent;border:0;width:100%;height:100%}
+.parcel-sparks{position:absolute;left:50%;top:44%;color:#ffe4a7;pointer-events:none}
+.parcel-sparks i{position:absolute;opacity:0;font:13px Georgia}
+.unwrap.opening{animation:unwrap-reveal 1.75s both}
+.opening .parcel-float{animation-play-state:paused}
+.opening .parcel-lid{transform-origin:50% 44%;animation:lift-lid 1.3s cubic-bezier(.28,.68,.28,1) both}
+.opening .parcel-base,.opening .parcel-tag{animation:lower-parcel 1.4s ease-in both}
+.opening .parcel-glow{animation:unwrap-light 1.4s both}
+.opening .parcel-sparks i{animation:unwrap-spark .95s calc(.25s + var(--delay)) ease-out both}
+.opening .unwrap-title,.opening .unwrap-brand{transition:opacity .32s;opacity:0}
+.app:has(.unwrap.opening) .world{transform-origin:50% 65%;animation:tree-arrives 1.75s cubic-bezier(.18,.75,.33,1) both}
+@keyframes parcel-float{50%{transform:translateY(-4px)}}
+@keyframes lift-lid{12%{transform:translateY(3px)}65%{opacity:1}100%{opacity:0;transform:translateY(-106px)}}
+@keyframes lower-parcel{18%{transform:translateY(3px)}55%{opacity:1}100%{transform:translateY(35px);opacity:0}}
+@keyframes unwrap-spark{0%{opacity:0;transform:scale(.2)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.5)}}
+@keyframes unwrap-light{0%{opacity:.3}45%{opacity:1;transform:scale(2.2);background-color:#ffe4a64d}100%{opacity:0;transform:scale(3)}}
+@keyframes unwrap-reveal{0%,32%{opacity:1}100%{opacity:0}}
+@keyframes tree-arrives{0%,25%{transform:scale(.82)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.parcel-float,.opening .parcel-lid,.opening .parcel-base,.opening .parcel-tag,.opening .parcel-glow,.opening .parcel-sparks i,.app:has(.unwrap.opening) .world{animation:none}.unwrap.opening{animation:unwrap-reveal .18s ease both}}
+@media(prefers-reduced-motion:reduce){.unwrap:not(.opening) .parcel-lid{animation:none}}
