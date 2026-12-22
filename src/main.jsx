@@ -311,7 +311,7 @@ function App() {
     {revealing&&<>
       <div className="scene-shade" aria-hidden="true"/>
       <header className="topbar">
-        <div className="brand"><div className="brand-icon"><Snowflake size={23} strokeWidth={1.35}/></div><BrandText creator={!giftMode}/></div>
+        <div className="brand"><div className="brand-icon"><Snowflake size={23} strokeWidth={1.35}/></div><BrandText/></div>
         {!giftMode&&<div className="header-actions">
           <div className="status" data-active={status!=='idle'} aria-live="polite">
             <span className="status-dot"/><span>圣诞树</span><i/><span>{statusLabel}</span>
